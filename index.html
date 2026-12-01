@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Félix Noblejas · Frontend & UI/UX</title>
+<meta name="description" content="Portfolio de Juan Félix Noblejas Torroba, estudiante de Ingeniería Informática (UCLM) orientado al desarrollo frontend y al diseño UI/UX.">
+<meta property="og:title" content="Juan Félix Noblejas · Frontend & UI/UX">
+<meta property="og:description" content="Estudiante de Ingeniería Informática en la UCLM. Proyectos de desarrollo frontend, diseño de interfaces y experiencia de usuario.">
+<meta property="og:image" content="img/foto.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f8cff'/><text x='50' y='66' font-size='46' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'>JN</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0c11; --bg2:#10131b; --card:#141823; --line:#232a3a;
+    --text:#e8ebf2; --muted:#9aa3b5; --accent:#4f8cff; --accent2:#22d3ee;
+    --grad:linear-gradient(135deg,var(--accent),var(--accent2));
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(10,12,17,.72);border-bottom:1px solid rgba(255,255,255,.05)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:"Space Grotesk";font-weight:700;font-size:20px}
+  .logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+  .links a:hover{color:var(--text)}
+
+  /* HERO */
+  .hero{position:relative;padding:96px 0 88px;overflow:hidden}
+  .hero::before{content:"";position:absolute;width:620px;height:620px;right:-160px;top:-180px;background:radial-gradient(circle,rgba(79,140,255,.22),transparent 65%);pointer-events:none}
+  .hero::after{content:"";position:absolute;width:480px;height:480px;left:-200px;bottom:-240px;background:radial-gradient(circle,rgba(34,211,238,.12),transparent 65%);pointer-events:none}
+  .hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;position:relative;z-index:1}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.02)}
+  .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.15)}
+  .hero h1{font-size:clamp(40px,6vw,64px);margin:22px 0 14px;letter-spacing:-.02em}
+  .hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .role{font-size:19px;color:var(--text);font-weight:500;margin-bottom:14px}
+  .hero p.lead{color:var(--muted);font-size:17px;max-width:540px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .15s,box-shadow .15s,background .15s}
+  .btn.primary{background:var(--grad);color:#06101f;box-shadow:0 8px 30px rgba(79,140,255,.3)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(79,140,255,.4)}
+  .btn.ghost{border:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .btn.ghost:hover{background:rgba(255,255,255,.06)}
+  .btn svg{width:18px;height:18px}
+  .photo{justify-self:center;position:relative}
+  .photo .ring{width:300px;height:300px;border-radius:50%;padding:5px;background:var(--grad);box-shadow:0 20px 60px rgba(79,140,255,.25)}
+  .photo img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 22%;border:5px solid var(--bg);display:block}
+  .chip-float{position:absolute;background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:12px;font-size:13px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .chip-float.a{left:-34px;top:40px}
+  .chip-float.b{right:-28px;bottom:46px}
+
+  /* SECTIONS */
+  section{padding:84px 0}
+  section.alt{background:var(--bg2);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:10px}
+  h2{font-size:clamp(30px,4vw,40px);margin-bottom:16px;letter-spacing:-.01em}
+  .sub{color:var(--muted);max-width:620px;margin-bottom:44px}
+
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .about p{color:var(--muted);margin-bottom:16px;font-size:16.5px}
+  .about p strong{color:var(--text);font-weight:600}
+  .traits{display:grid;gap:12px}
+  .trait{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .trait .ic{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(79,140,255,.12);font-size:18px}
+  .trait h3{font-size:16px;margin-bottom:2px}
+  .trait p{margin:0;font-size:14px;color:var(--muted)}
+
+  /* PROJECTS */
+  .projects{display:grid;gap:28px}
+  .project{display:grid;grid-template-columns:1fr 1.1fr;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .2s,border-color .2s}
+  .project:hover{transform:translateY(-4px);border-color:rgba(79,140,255,.45)}
+  .project:nth-child(even) .visual{order:2}
+  .visual{position:relative;min-height:300px;overflow:hidden}
+  .visual img{width:100%;height:100%;object-fit:cover;display:block}
+  .info{padding:36px 36px 32px;display:flex;flex-direction:column}
+  .info .kind{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2)}
+  .info h3{font-size:28px;margin:8px 0 12px}
+  .info p{color:var(--muted);font-size:15.5px;margin-bottom:14px}
+  .info ul{list-style:none;margin:0 0 18px;display:grid;gap:6px}
+  .info li{font-size:14.5px;color:var(--muted);padding-left:20px;position:relative}
+  .info li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:2px;background:var(--grad)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .tag{font-size:12.5px;font-weight:500;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#cdd4e3}
+  .plinks{margin-top:auto;display:flex;gap:18px;font-size:14.5px;font-weight:600}
+  .plinks a{color:var(--accent);display:inline-flex;align-items:center;gap:6px}
+  .plinks a:hover{color:var(--accent2)}
+
+  /* mock visuals */
+  .mock-fest{background:radial-gradient(circle at 30% 20%,#3b2a7a,transparent 60%),radial-gradient(circle at 80% 90%,#0e5f7a,transparent 55%),#121526;display:grid;place-items:center;padding:28px}
+  .win{width:100%;max-width:400px;background:#0d1020;border:1px solid #2a3150;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden}
+  .win .bar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#161b31;border-bottom:1px solid #2a3150}
+  .win .bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.win .bar i:nth-child(2){background:#febc2e}.win .bar i:nth-child(3){background:#28c840}
+  .win .bar b{margin-left:10px;font:600 11px Inter;color:#8e97b8}
+  .win .body{display:grid;grid-template-columns:86px 1fr;min-height:190px}
+  .win .side{border-right:1px solid #232945;padding:12px 8px;display:grid;gap:7px;align-content:start}
+  .win .side span{height:9px;border-radius:4px;background:#232945}.win .side span.on{background:var(--accent)}
+  .win .main{padding:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start}
+  .win .tile{height:58px;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#db2777);opacity:.9}
+  .win .tile:nth-child(2){background:linear-gradient(135deg,#0ea5e9,#22d3ee)}
+  .win .tile:nth-child(3){background:linear-gradient(135deg,#f59e0b,#ef4444)}
+  .win .row{grid-column:1/-1;height:9px;border-radius:4px;background:#232945}
+  .win .row.s{width:60%}
+  .mock-wanda{background:radial-gradient(circle at 70% 30%,rgba(52,211,153,.35),transparent 55%),radial-gradient(circle at 20% 80%,rgba(79,140,255,.3),transparent 55%),#0f1a1c;display:grid;place-items:center;padding:28px}
+  .phone{width:170px;height:300px;border-radius:28px;background:#0b0f14;border:6px solid #1f2a33;box-shadow:0 24px 60px rgba(0,0,0,.55);position:relative;overflow:hidden}
+  .phone .map{position:absolute;inset:0;background:
+      linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/22px 22px,
+      linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/22px 22px,#12201f}
+  .phone .fence{position:absolute;width:120px;height:120px;left:19px;top:58px;border-radius:50%;border:2px dashed #34d399;background:rgba(52,211,153,.12);animation:pulse 2.6s ease-in-out infinite}
+  .phone .pin{position:absolute;left:70px;top:104px;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--accent);box-shadow:0 0 0 5px rgba(79,140,255,.25)}
+  .phone .note{position:absolute;left:10px;right:10px;bottom:12px;background:#17222b;border:1px solid #26343f;border-radius:12px;padding:8px 10px;font:500 10.5px Inter;color:#cfe;}
+  .phone .note b{color:#34d399}
+  @keyframes pulse{50%{transform:scale(1.06);opacity:.75}}
+
+  /* SKILLS */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .skill h3{font-size:18px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .skill h3 em{font-style:normal;font-size:20px}
+  .skill .tags{margin:0}
+
+  /* TIMELINE */
+  .two{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+  .timeline{position:relative;padding-left:28px;border-left:2px solid var(--line);display:grid;gap:28px}
+  .tl{position:relative}
+  .tl::before{content:"";position:absolute;left:-36px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg2);border:3px solid var(--accent)}
+  .tl .when{font-size:13px;font-weight:600;color:var(--accent2);letter-spacing:.05em}
+  .tl h3{font-size:19px;margin:4px 0}
+  .tl p{color:var(--muted);font-size:15px}
+  .langs{display:grid;gap:18px}
+  .lang{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .lang .top{display:flex;justify-content:space-between;font-weight:600;margin-bottom:10px}
+  .lang .top span{color:var(--muted);font-weight:500;font-size:14px}
+  .meter{height:7px;border-radius:99px;background:#222838;overflow:hidden}
+  .meter i{display:block;height:100%;background:var(--grad);border-radius:99px}
+
+  /* CONTACT */
+  .contact{text-align:center}
+  .contact h2{font-size:clamp(32px,5vw,48px)}
+  .contact .sub{margin:0 auto 36px}
+  .cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:900px;margin:0 auto}
+  .cbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 16px;transition:border-color .2s,transform .2s;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .cbox:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .cbox svg{width:26px;height:26px;color:var(--accent)}
+  .cbox b{font-size:15px}
+  .cbox span{font-size:13px;color:var(--muted);word-break:break-all}
+
+  footer{padding:34px 0;text-align:center;color:#6b7385;font-size:13.5px;border-top:1px solid rgba(255,255,255,.05)}
+
+  /* reveal */
+  .r{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .r.in{opacity:1;transform:none}
+
+  @media (max-width:880px){
+    .links{display:none}
+    .hero{padding:64px 0}
+    .hero .wrap,.about,.two{grid-template-columns:1fr}
+    .photo{order:-1}
+    .photo .ring{width:220px;height:220px}
+    .chip-float{display:none}
+    .project{grid-template-columns:1fr}
+    .project:nth-child(even) .visual{order:0}
+    .visual{min-height:230px}
+    .info{padding:26px}
+    .skills{grid-template-columns:1fr}
+    .cgrid{grid-template-columns:1fr 1fr}
+  }
+  @media (prefers-reduced-motion:reduce){.r{opacity:1;transform:none;transition:none}.phone .fence{animation:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Juan<span>.dev</span></a>
+    <div class="links">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#formacion">Formación</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge"><i class="dot"></i> Buscando prácticas o primer empleo</span>
+      <h1>Hola, soy <span class="g">Juan Félix Noblejas</span></h1>
+      <div class="role">Desarrollo Frontend · Diseño UI/UX</div>
+      <p class="lead">Estudiante de Ingeniería Informática en la ESI de Ciudad Real (UCLM). Me gusta diseñar y programar interfaces que la gente disfrute usando, uniendo lo técnico con lo humano.</p>
+      <div class="cta">
+        <a class="btn primary" href="#proyectos">Ver proyectos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="CV-Juan-Noblejas.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Descargar CV</a>
+      </div>
+    </div>
+    <div class="photo">
+      <div class="ring"><img src="img/foto.jpg" alt="Foto de Juan Félix Noblejas"></div>
+      <div class="chip-float a">🇮🇹 Erasmus+ Bari</div>
+      <div class="chip-float b">🎨 UI/UX</div>
+    </div>
+  </div>
+</header>
+
+<section id="sobre-mi" class="alt">
+  <div class="wrap about">
+    <div class="r">
+      <div class="eyebrow">Sobre mí</div>
+      <h2>Más que código: personas</h2>
+      <p>Soy una persona <strong>adaptable, colaboradora, creativa, metódica y entusiasta</strong>. Estudio Ingeniería Informática en la Universidad de Castilla-La Mancha, con especialidad en Tecnologías de la Información.</p>
+      <p>Me atrae el diseño de interfaces y la experiencia de usuario porque obliga a pensar en quién va a usar lo que hago. Me gusta entender bien el problema, planificar y no parar hasta resolverlo.</p>
+      <p>Sé que me queda mucho camino, y eso es justo lo que me motiva. Busco un equipo donde aportar <strong>ilusión y compromiso</strong> mientras sigo creciendo.</p>
+    </div>
+    <div class="traits r">
+      <div class="trait"><div class="ic">🌍</div><div><h3>Adaptable</h3><p>Erasmus+ en Italia: nuevo idioma, nuevas personas y nuevas metodologías.</p></div></div>
+      <div class="trait"><div class="ic">🤝</div><div><h3>Colaborador</h3><p>Disfruto trabajando en equipo y escuchando ideas distintas a las mías.</p></div></div>
+      <div class="trait"><div class="ic">🎨</div><div><h3>Creativo</h3><p>Diseño pensando primero en las personas que usarán el producto.</p></div></div>
+      <div class="trait"><div class="ic">🧩</div><div><h3>Metódico y persistente</h3><p>Entiendo, planifico y resuelvo. Acabo lo que empiezo.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="r">
+      <div class="eyebrow">Proyectos</div>
+      <h2>Lo que he construido</h2>
+      <p class="sub">Proyectos académicos en los que he hecho de todo: desde investigar al usuario hasta escribir el código.</p>
+    </div>
+    <div class="projects">
+
+      <article class="project r">
+        <div class="visual mock-fest" aria-hidden="true">
+          <div class="win">
+            <div class="bar"><i></i><i></i><i></i><b>FestMaster</b></div>
+            <div class="body">
+              <div class="side"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+              <div class="main"><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="row"></div><div class="row s"></div><div class="row"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="info">
+          <div class="kind">Aplicación de escritorio · UX/UI</div>
+          <h3>FestMaster</h3>
+          <p>Sistema de gestión de festivales de música diseñado con un proceso completo de diseño centrado en el usuario.</p>
+          <ul>
+            <li>Investigación de usuarios, prototipado y evaluación de usabilidad</li>
+            <li>Dashboard y formularios con principios de Gestalt y heurísticas de Nielsen</li>
+            <li>Implementación de la interfaz en C# / WPF</li>
+          </ul>
+          <div class="tags"><span class="tag">C#</span><span class="tag">WPF</span><span class="tag">User-Centered Design</span><span class="tag">Prototipado</span></div>
+          <div class="plinks"><a href="https://github.com/JuanNoblejas/FestMaster" target="_blank" rel="noopener">Ver código →</a></div>
+        </div>
+      </article>
+
+      <article class="project r">
+        <div class="visual"><img src="img/rpg.png" alt="Portada del videojuego ESI-RPG: la Escuela Superior de Informática en estilo pixel art"></div>
+        <div class="info">
+          <div class="kind">Videojuego · Trabajo en equipo</div>
+          <h3>ESI-RPG 2D</h3>
+          <p>RPG 2D ambientado en Ciudad Real, desarrollado en equipo. Participé en diseño, programación, arte y narrativa.</p>
+          <ul>
+            <li>Combate por turnos y progresión por niveles</li>
+            <li>Sistema de seguimiento de personajes y tienda</li>
+            <li>Cinemáticas de inicio y créditos finales</li>
+          </ul>
+          <div class="tags"><span class="tag">RPG Maker MV</span><span class="tag">JavaScript</span><span class="tag">Git / GitHub</span><span class="tag">Game Design</span></div>
+          <div class="plinks"><a href="https://github.com/JuanNoblejas/Videojuego" target="_blank" rel="noopener">Ver código →</a></div>
+        </div>
+      </article>
+
+      <article class="project r">
+        <div class="visual mock-wanda" aria-hidden="true">
+          <div class="phone">
+            <div class="map"></div><div class="fence"></div><div class="pin"></div>
+            <div class="note"><b>● Wanda</b><br>Has llegado al súper: abriendo tu lista de la compra</div>
+          </div>
+        </div>
+        <div class="info">
+          <div class="kind">App Android · Geolocalización</div>
+          <h3>Wanda</h3>
+          <p>Aplicación Android que usa GPS y geofencing para automatizar acciones según la ubicación del usuario.</p>
+          <ul>
+            <li>Arquitectura MVVM con navegación entre pantallas</li>
+            <li>Actualización en tiempo real</li>
+            <li>Lista de la compra persistente</li>
+          </ul>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag">MVVM</span><span class="tag">Geofencing</span></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="habilidades" class="alt">
+  <div class="wrap">
+    <div class="r">
+      <div class="eyebrow">Habilidades</div>
+      <h2>Mi caja de herramientas</h2>
+      <p class="sub">Tecnologías que he usado en proyectos reales del grado y personales.</p>
+    </div>
+    <div class="skills">
+      <div class="skill r"><h3><em>💻</em>Frontend y diseño</h3>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">UI/UX</span><span class="tag">Prototipado</span><span class="tag">Heurísticas de Nielsen</span><span class="tag">Gestalt</span></div></div>
+      <div class="skill r"><h3><em>📱</em>Aplicaciones</h3>
+        <div class="tags"><span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag">MVVM</span><span class="tag">C#</span><span class="tag">WPF</span><span class="tag">RPG Maker</span></div></div>
+      <div class="skill r"><h3><em>🛠️</em>Datos y herramientas</h3>
+        <div class="tags"><span class="tag">SQL</span><span class="tag">Bases de datos</span><span class="tag">Git / GitHub</span><span class="tag">Docker</span><span class="tag">Apache Kafka</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="formacion">
+  <div class="wrap two">
+    <div class="r">
+      <div class="eyebrow">Formación</div>
+      <h2>Trayectoria</h2>
+      <div class="timeline" style="margin-top:32px">
+        <div class="tl"><div class="when">2025 – 2026</div><h3>Erasmus+ · Università degli Studi di Bari Aldo Moro</h3><p>Curso académico en Italia, en un entorno multicultural con metodologías distintas.</p></div>
+        <div class="tl"><div class="when">2022 – actualidad</div><h3>Grado en Ingeniería Informática · UCLM</h3><p>Escuela Superior de Informática de Ciudad Real. Especialidad en Tecnologías de la Información.</p></div>
+      </div>
+    </div>
+    <div class="r">
+      <div class="eyebrow">Idiomas</div>
+      <h2>Me comunico en</h2>
+      <div class="langs" style="margin-top:32px">
+        <div class="lang"><div class="top">Español <span>Nativo</span></div><div class="meter"><i style="width:100%"></i></div></div>
+        <div class="lang"><div class="top">Inglés <span>B1</span></div><div class="meter"><i style="width:55%"></i></div></div>
+        <div class="lang"><div class="top">Italiano <span>A2</span></div><div class="meter"><i style="width:35%"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="alt contact">
+  <div class="wrap r">
+    <div class="eyebrow">Contacto</div>
+    <h2>¿Hablamos?</h2>
+    <p class="sub">Estoy buscando prácticas o mi primer empleo en desarrollo frontend o UI/UX. Si crees que puedo encajar en tu equipo, escríbeme.</p>
+    <div class="cgrid">
+      <a class="cbox" href="mailto:juanfnoblejas@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <b>Email</b><span>juanfnoblejas@gmail.com</span></a>
+      <a class="cbox" href="tel:+34684174183">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        <b>Teléfono</b><span>684 174 183</span></a>
+      <a class="cbox" href="https://www.linkedin.com/in/juannoblejas" target="_blank" rel="noopener" id="linkedin">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        <b>LinkedIn</b><span>Juan Félix Noblejas</span></a>
+      <a class="cbox" href="https://github.com/JuanNoblejas" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+        <b>GitHub</b><span>@JuanNoblejas</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Juan Félix Noblejas Torroba · Ciudad Real, España</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.r').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
