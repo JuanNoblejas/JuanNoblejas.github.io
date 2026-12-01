@@ -120,6 +120,21 @@
   .phone .pin{position:absolute;left:70px;top:104px;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--accent);box-shadow:0 0 0 5px rgba(79,140,255,.25)}
   .phone .note{position:absolute;left:10px;right:10px;bottom:12px;background:#17222b;border:1px solid #26343f;border-radius:12px;padding:8px 10px;font:500 10.5px Inter;color:#cfe;}
   .phone .note b{color:#34d399}
+  .mock-bici{background:radial-gradient(circle at 25% 25%,rgba(34,211,238,.28),transparent 55%),radial-gradient(circle at 85% 85%,rgba(79,140,255,.3),transparent 55%),#0e1422;display:grid;place-items:center;padding:28px}
+  .mapbox{position:relative;height:210px;background:
+      linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/26px 26px,
+      linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/26px 26px,#111a2b}
+  .mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+  .mapbox .route{animation:dash 1.6s linear infinite}
+  .mapbox .st{position:absolute;width:22px;height:22px;border-radius:6px;background:var(--accent);color:#06101f;font:700 12px Inter;display:grid;place-items:center;transform:translate(-50%,-50%)}
+  .mapbox .bike{position:absolute;font-size:18px;transform:translate(-50%,-50%);filter:drop-shadow(0 0 6px rgba(34,211,238,.7))}
+  .mapbox .b1{left:38%;top:72%;animation:ride1 6s ease-in-out infinite alternate}
+  .mapbox .b2{left:62%;top:52%;animation:ride2 7s ease-in-out infinite alternate}
+  .mapbox .pay{position:absolute;right:10px;bottom:10px;background:#17202f;border:1px solid #2a3650;border-radius:10px;padding:7px 10px;font:500 10.5px Inter;color:#cdd6e6}
+  .mapbox .pay b{color:#34d399}
+  @keyframes dash{to{stroke-dashoffset:-24}}
+  @keyframes ride1{to{left:52%;top:62%}}
+  @keyframes ride2{to{left:74%;top:40%}}
   @keyframes pulse{50%{transform:scale(1.06);opacity:.75}}
 
   /* SKILLS */
@@ -175,7 +190,7 @@
     .skills{grid-template-columns:1fr}
     .cgrid{grid-template-columns:1fr 1fr}
   }
-  @media (prefers-reduced-motion:reduce){.r{opacity:1;transform:none;transition:none}.phone .fence{animation:none}}
+  @media (prefers-reduced-motion:reduce){.r{opacity:1;transform:none;transition:none}.phone .fence,.mapbox .route,.mapbox .bike{animation:none}}
 </style>
 </head>
 <body>
@@ -241,6 +256,39 @@
       <p class="sub">Proyectos académicos en los que he hecho de todo: desde investigar al usuario hasta escribir el código.</p>
     </div>
     <div class="projects">
+
+      <article class="project r">
+        <div class="visual mock-bici" aria-hidden="true">
+          <div class="win">
+            <div class="bar"><i></i><i></i><i></i><b>BiciMunicipal · Mapa en tiempo real</b></div>
+            <div class="mapbox">
+              <svg viewBox="0 0 400 210" preserveAspectRatio="none">
+                <path d="M-10 160 C 80 120, 120 190, 210 140 S 330 60, 410 90" stroke="#2b3a55" stroke-width="14" fill="none"/>
+                <path d="M120 -10 C 140 60, 90 120, 150 220" stroke="#2b3a55" stroke-width="10" fill="none"/>
+                <path d="M280 -10 L 300 220" stroke="#2b3a55" stroke-width="8" fill="none"/>
+                <path class="route" d="M60 150 C 120 130, 170 170, 210 140 S 280 90, 330 80" stroke="#22d3ee" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+              </svg>
+              <span class="st" style="left:12%;top:66%">P</span>
+              <span class="st" style="left:80%;top:30%">P</span>
+              <span class="bike b1">🚲</span>
+              <span class="bike b2">🚲</span>
+              <div class="pay"><b>✓ Pago confirmado</b><br>Alquiler #2048 · Stripe</div>
+            </div>
+          </div>
+        </div>
+        <div class="info">
+          <div class="kind">Aplicación web full-stack · Equipo</div>
+          <h3>BiciMunicipal</h3>
+          <p>Sistema de préstamo de bicicletas eléctricas para ayuntamientos, con una web para los empleados municipales y otra para los ciudadanos.</p>
+          <ul>
+            <li>Arquitectura de microservicios: 3 backends en Spring Boot y 2 frontends en Angular</li>
+            <li>Mapa en tiempo real por WebSocket con rutas de CartoCiudad y OpenStreetMap</li>
+            <li>Cuentas con tokens de sesión, pagos con Stripe y correos con Brevo</li>
+          </ul>
+          <div class="tags"><span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">Spring Boot</span><span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">WebSocket</span><span class="tag">Stripe</span></div>
+          <div class="plinks"><a href="https://github.com/JuanNoblejas/BiciMunicipal" target="_blank" rel="noopener">Ver código →</a></div>
+        </div>
+      </article>
 
       <article class="project r">
         <div class="visual mock-fest" aria-hidden="true">
@@ -315,11 +363,11 @@
     </div>
     <div class="skills">
       <div class="skill r"><h3><em>💻</em>Frontend y diseño</h3>
-        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">UI/UX</span><span class="tag">Prototipado</span><span class="tag">Heurísticas de Nielsen</span><span class="tag">Gestalt</span></div></div>
-      <div class="skill r"><h3><em>📱</em>Aplicaciones</h3>
-        <div class="tags"><span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag">MVVM</span><span class="tag">C#</span><span class="tag">WPF</span><span class="tag">RPG Maker</span></div></div>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">Angular</span><span class="tag">UI/UX</span><span class="tag">Prototipado</span><span class="tag">Heurísticas de Nielsen</span><span class="tag">Gestalt</span></div></div>
+      <div class="skill r"><h3><em>📱</em>Aplicaciones y backend</h3>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">APIs REST</span><span class="tag">WebSocket</span><span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag">MVVM</span><span class="tag">C#</span><span class="tag">WPF</span><span class="tag">RPG Maker</span></div></div>
       <div class="skill r"><h3><em>🛠️</em>Datos y herramientas</h3>
-        <div class="tags"><span class="tag">SQL</span><span class="tag">Bases de datos</span><span class="tag">Git / GitHub</span><span class="tag">Docker</span><span class="tag">Apache Kafka</span></div></div>
+        <div class="tags"><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">Stripe</span><span class="tag">Git / GitHub</span><span class="tag">Docker</span><span class="tag">Apache Kafka</span></div></div>
     </div>
   </div>
 </section>
